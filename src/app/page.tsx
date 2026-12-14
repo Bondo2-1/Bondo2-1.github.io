@@ -1,8 +1,9 @@
 import {
-  ArrowDownIcon, ArrowDownRightIcon, ArrowUpRightIcon, CodeIcon,
-  DatabaseIcon, EnvelopeSimpleIcon, FlowArrowIcon, GithubLogoIcon,
-  LinkedinLogoIcon, MapPinIcon, PhoneIcon, TerminalWindowIcon, TestTubeIcon,
+  ArrowDownIcon, ArrowDownRightIcon, CodeIcon,
+  DatabaseIcon, FlowArrowIcon,
+  MapPinIcon, PhoneIcon, TerminalWindowIcon, TestTubeIcon,
 } from "@phosphor-icons/react/ssr";
+import { ContactFooter } from "@/components/contact-footer";
 import { Navigation } from "@/components/navigation";
 import { Illustration } from "@/components/illustration";
 import { BankDemo } from "@/components/bank-demo";
@@ -124,15 +125,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="contact" className="closing" aria-labelledby="contact-title">
-        <div className="wrap footer-content">
-          <div className="contact-top">
-            <div className="section-heading"><h2 id="contact-title">Contact<br />Mohamed</h2><span className="section-index" aria-hidden="true">04 / Contact</span></div>
-            <div className="contact-details"><p>Automation, backend development,<br />and the systems in between.</p><a className="email-link" href={`mailto:${profile.email}`}><EnvelopeSimpleIcon size={24} weight="regular" aria-hidden="true" /><span>{profile.email}</span><ArrowUpRightIcon size={24} weight="regular" aria-hidden="true" /></a></div>
-            <div className="contact-actions"><a className="btn btn--primary" href={profile.resume} download>Download Resume <ArrowDownIcon size={20} weight="regular" aria-hidden="true" /></a><div className="socials"><a href={profile.github} target="_blank" rel="noopener noreferrer"><GithubLogoIcon size={22} weight="regular" aria-hidden="true" />GitHub <ArrowUpRightIcon size={17} aria-hidden="true" /></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinLogoIcon size={22} weight="regular" aria-hidden="true" />LinkedIn <ArrowUpRightIcon size={17} aria-hidden="true" /></a></div></div>
-          </div>
-        </div>
-      </footer>
+      <ContactFooter />
     </>
   );
 }

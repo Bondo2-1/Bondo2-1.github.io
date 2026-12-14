@@ -1,10 +1,9 @@
 // Keep the artwork server-rendered; pointer events only update the two live eyes.
-const mascot = document.querySelector("[data-hero-mascot]");
-if (mascot) {
+for (const mascot of document.querySelectorAll("[data-mascot]")) {
   for (const node of mascot.querySelectorAll(".workflow-node")) {
     node.addEventListener("click", () => node.focus({ preventScroll: true }));
   }
-  const face = mascot.querySelector(".mascot-art");
+  const eyes = mascot.querySelectorAll(".mascot-eye");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   let visible = false;
@@ -19,13 +18,14 @@ if (mascot) {
   const updateEyes = () => {
     frame = 0;
     if (!pointer) return;
-    const bounds = face.getBoundingClientRect();
-    const eyeX = bounds.left + bounds.width * 0.5;
-    const eyeY = bounds.top + bounds.height * 0.15;
+    const left = eyes[0].getBoundingClientRect();
+    const right = eyes[1].getBoundingClientRect();
+    const eyeX = (left.left + right.right) / 2;
+    const eyeY = (left.top + right.bottom) / 2;
     const dx = pointer.x - eyeX;
     const dy = pointer.y - eyeY;
     const distance = Math.hypot(dx, dy);
-    const strength = Math.min(distance / Math.max(bounds.width, 1), 1);
+    const strength = Math.min(distance / Math.max((right.left - left.left) * 4, 1), 1);
     // Keep both eyes inside the new robot's face screen.
     mascot.style.setProperty("--gaze-x", String(distance ? (dx / distance) * strength * 0.55 : 0));
     mascot.style.setProperty("--gaze-y", String(distance ? (dy / distance) * strength * 0.22 : 0));

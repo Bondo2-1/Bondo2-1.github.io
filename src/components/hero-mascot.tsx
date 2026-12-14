@@ -1,4 +1,5 @@
 import { CheckIcon, DatabaseIcon, WebhooksLogoIcon } from "@phosphor-icons/react/ssr";
+import { MascotEyes } from "./mascot-eyes";
 import Image from "next/image";
 import { heroMascot } from "@/data/portfolio";
 
@@ -12,7 +13,7 @@ const nodes = [
 
 export function HeroMascot() {
   return (
-    <div className="hero-mascot" data-hero-mascot data-enter-media>
+    <div className="hero-mascot" data-mascot data-enter-media>
       <div className="mascot-art" role="img" aria-label={heroMascot.description}>
         <picture>
           <source media="(max-width: 1023px)" srcSet={heroMascot.smallImage} />
@@ -27,8 +28,7 @@ export function HeroMascot() {
             data-source="Generated with OpenAI image model"
           />
         </picture>
-        <span className="mascot-eye mascot-eye--left" aria-hidden="true"><span className="mascot-eyelid"><span className="mascot-pupil" /></span></span>
-        <span className="mascot-eye mascot-eye--right" aria-hidden="true"><span className="mascot-eyelid"><span className="mascot-pupil" /></span></span>
+        <MascotEyes />
       </div>
       <div className="workflow">
         <svg viewBox="0 0 500 600" aria-hidden="true">

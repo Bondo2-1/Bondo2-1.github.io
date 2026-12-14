@@ -32,7 +32,6 @@ html.portfolio {
 .portfolio h2 { font-size: var(--t-h2); line-height: .98; }
 .portfolio h3 { font-size: var(--t-h3); line-height: 1.05; }
 .portfolio a:focus-visible, .portfolio summary:focus-visible { outline: 3px solid #000; outline-offset: 5px; }
-.portfolio .closing a:focus-visible { outline-color: #fff; }
 .portfolio .skip-link:focus { top: 12px; left: 18px; z-index: 100; background: #fff100; color: #000; padding: 12px 20px; }
 
 /* A single pill-shaped navigation, matching the supplied reference. */
@@ -94,7 +93,7 @@ html.portfolio {
 .portfolio .mascot-eyelid, .portfolio .mascot-pupil { display: block; width: 100%; height: 100%; }
 .portfolio .mascot-eyelid { transform-origin: center; }
 .portfolio .mascot-pupil { border-radius: 50%; background: #b5f6ff; box-shadow: 0 0 9px 3px rgb(100 226 245 / 45%); transform: translate(calc(var(--gaze-x, 0) * 100%), calc(var(--gaze-y, 0) * 100%)); transition: transform 80ms ease-out; }
-.portfolio .hero-mascot[data-awake="true"] .mascot-eyelid { animation: mascot-blink 2s ease-in-out infinite; }
+.portfolio [data-mascot][data-awake="true"] .mascot-eyelid { animation: mascot-blink 2s ease-in-out infinite; }
 @keyframes mascot-blink { 0%, 89%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.06); } 97% { transform: scaleY(1); } }
 
 .portfolio .section { height: auto; min-height: calc(var(--h, 1) * 100svh); padding: 120px 0 72px; }
@@ -150,19 +149,6 @@ html.portfolio {
 .portfolio .skill-group ul { display: flex; flex-wrap: wrap; gap: 4px 16px; color: #444; }
 .portfolio .skill-group li { font-size: 16px; line-height: 1.6; }
 
-/* The contact footer follows its content height. */
-.portfolio .closing { height: auto; min-height: 0; padding: 64px 0; background: #000; color: #fff; --action: #fff; --action-ink: #000; --ink: #fff; --accent: #d1ffca; --p-action: #fff; --p-action-ink: #000; }
-.portfolio footer.closing > .wrap.footer-content { display: block; height: auto; flex: none; }
-.portfolio .closing .section-heading { margin-bottom: 32px; }
-.portfolio .closing h2 { font-size: clamp(64px, 7vw, 100px); line-height: .98; }
-.portfolio .closing .section-index { color: #aaa; }
-.portfolio .contact-details { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
-.portfolio .contact-details > p { color: #bfbfbf; }
-.portfolio .email-link { display: inline-flex; align-items: center; gap: 16px; min-height: 52px; font-size: 20px; color: #d1ffca; }
-.portfolio .contact-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; gap: 24px; }
-.portfolio .closing .btn--primary { background: #fff; border-color: #fff; color: #000; }
-.portfolio .socials { display: flex; gap: 32px; }
-.portfolio .socials a { display: flex; align-items: center; gap: 8px; min-height: 48px; width: auto; height: auto; border: 0; border-radius: 0; font-size: 16px; }
 
 @media (min-width: 1441px) { .portfolio .hero-content { padding-top: max(128px, 14svh); } }
 @media (min-width: 1024px) { .portfolio .hero-foot { padding-top: 28px; } }
@@ -186,7 +172,6 @@ html.portfolio {
   .portfolio .education { margin-top: 32px; }
   .portfolio .skills-grid { gap: 20px 24px; }
   .portfolio .skill-group { padding-top: 16px; padding-bottom: 16px; }
-  .portfolio .closing h2 { font-size: 76px; }
 }
 
 @media (max-width: 1023px) {
@@ -223,8 +208,6 @@ html.portfolio {
   .portfolio .about .art-frame { height: 420px; }
   .portfolio .skills-grid { gap: 24px; grid-template-columns: repeat(2, 1fr); }
   .portfolio .skill-group { padding-block: 16px; }
-  .portfolio .contact-details { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .portfolio .closing h2 { font-size: 88px; }
 }
 
 @media (max-width: 767px) {
@@ -267,14 +250,6 @@ html.portfolio {
   .portfolio .skills-grid { grid-template-columns: 1fr; gap: 16px; }
   .portfolio .skill-group { padding-block: 24px; }
   .portfolio .skill-group h3 { margin-top: 12px; }
-  .portfolio .closing { padding: 48px 0; }
-  .portfolio .closing .section-heading { margin-bottom: 24px; }
-  .portfolio .closing h2 { font-size: 72px; }
-  .portfolio .contact-details { gap: 24px; }
-  .portfolio .email-link { gap: 10px; width: 100%; font-size: clamp(12px, 3.7vw, 18px); }
-  .portfolio .email-link > svg { width: 19px; height: 19px; }
-  .portfolio .contact-actions { align-items: flex-start; flex-direction: column; margin-top: 24px; gap: 16px; }
-  .portfolio .socials { gap: 24px; width: 100%; flex-wrap: wrap; }
 }
 
 @media (max-width: 767px) and (max-height: 700px) {
@@ -298,7 +273,7 @@ html.portfolio {
 }
 @media (prefers-reduced-motion: reduce) {
   html.portfolio { scroll-behavior: auto; }
-  .portfolio .hero-mascot[data-awake="true"] .mascot-eyelid { animation: none; }
+  .portfolio [data-mascot][data-awake="true"] .mascot-eyelid { animation: none; }
   .portfolio .mascot-pupil { transform: none; transition: none; }
   .portfolio .art-stage .floating-object { animation: none; transform: none; }
   .portfolio .art-stage .art-stationary { mask: none !important; }
@@ -364,4 +339,99 @@ html.portfolio {
   .portfolio .nav .nav-resume:is(:hover, :focus-visible, :active) { background: #f0edeb; }
   .portfolio .nav-shell { height: 62px; }
   .portfolio .desktop-nav a, .portfolio .hero .btn { font-size: 16px; }
+}
+
+/* Contact */
+.portfolio .closing {
+  height: auto;
+  min-height: 0;
+  padding: 28px 0 0;
+  color: #111;
+  background: radial-gradient(ellipse at 65% 46%, #f2edea, #e6deda 76%);
+}
+.portfolio footer.closing > .footer-content { display: block; height: auto; flex: none; }
+.contact-top { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+.contact-copy { padding-block: 20px 36px; align-self: center; }
+.portfolio .contact-copy h2 { font-size: clamp(64px, 8vw, 110px); margin: 16px 0 22px; }
+.contact-copy h2 span { color: #db426c; }
+.portfolio .contact-copy .period { font-size: clamp(14px, 1.2vw, 18px); }
+.email-row, .email-link, .contact-actions, .profile-links, .profile-links a, .back-top {
+  display: flex; align-items: center; gap: 8px;
+}
+.email-link {
+  font-size: clamp(16px, 1.85vw, 26px);
+  letter-spacing: -.03em;
+  font-weight: 500;
+  min-height: 48px;
+  gap: .55em;
+  border-bottom: 2px solid;
+}
+.email-link svg { font-size: 1.25em; }
+.email-link span { user-select: text; }
+.copy-email { position: relative; }
+.copy-email button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.copy-email button:hover { background: #fff9; }
+.copy-email [role=status] { position: absolute; right: 0; bottom: 100%; z-index: 2; width: max-content; max-width: 225px; font-size: 14px; }
+.copy-email [role=status]:not(:empty) { background: #111; color: white; padding: 6px 12px; border-radius: 8px; }
+.contact-actions { padding: 20px 0 24px; border-top: 1px solid #958e89; gap: 36px; }
+.profile-links { gap: 30px; }
+.profile-links a, .back-top { min-height: 44px; font-weight: 500; }
+.back-top { margin-left: auto; }
+.contact-art { position: relative; aspect-ratio: 560/300; width: 100%; pointer-events: none; }
+.contact-art::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(#463d3847 1.2px, transparent 1.5px) center / 19px 19px;
+  mask-image: radial-gradient(ellipse at 64% 45%, black 24%, transparent 74%);
+}
+.mail-route { position: absolute; inset: 0; width: 100%; }
+.mail-signal { stroke: #ff714c; stroke-width: 10; stroke-linecap: round; stroke-dasharray: .1 100; stroke-dashoffset: -71; filter: drop-shadow(0 0 6px coral); }
+.mail-tile {
+  position: absolute; width: 15%; aspect-ratio: 1; right: 3%; top: 7%; display: grid; place-items: center;
+  color: #df3866; border-radius: 24%; background: linear-gradient(#fffbf5, #eee5de);
+  box-shadow: inset 1px 3px 4px white, inset 0 -3px 4px #60321020, 0 10px 13px #48342b40;
+}
+.mail-tile svg { width: 60%; height: auto; }
+.contact-robot { position: absolute; width: 75%; left: -2%; top: 0; aspect-ratio: 4/3; }
+.contact-robot picture { position: absolute; inset: 0; }
+.contact-robot img { width: 100%; height: 100%; display: block; }
+/* The two clips overlap inside the cuff so the wrist stays attached throughout the wave. */
+.contact-robot-body { clip-path: polygon(0 56%, 14% 56%, 23% 49%, 27% 48%, 27% 0, 100% 0, 100% 100%, 0 100%); }
+.contact-robot-hand { clip-path: polygon(0 0, 26.8% 0, 26.8% 48%, 23% 51%, 16% 56%, 0 56%); transform-origin: 19% 53%; }
+.portfolio .contact-robot .mascot-eye { width: 4.25%; height: 9%; transform: translate(-50%, -50%) rotate(-17deg); }
+.portfolio .contact-robot .mascot-eye--left { left: 45%; top: 30%; }
+.portfolio .contact-robot .mascot-eye--right { left: 59%; top: 24%; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-art[data-awake=true] .contact-robot-hand { animation: wave 1.8s .2s ease-in-out; }
+  .contact-art[data-awake=true] .mail-signal { animation: send-mail 3.8s linear infinite; }
+  .email-link svg:last-child, .back-top svg { transition: transform .22s ease; }
+  .email-link:hover svg:last-child { transform: translate(2px,-2px); }
+  .back-top:hover svg { transform: translateY(-3px); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-13deg); }
+  40%, 80% { transform: rotate(7deg); }
+}
+@keyframes send-mail { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100.1; } }
+@media (max-width: 1023px) {
+  .contact-top { grid-template-columns: 1.12fr 1fr; }
+  .contact-actions, .profile-links { gap: 18px; }
+  .portfolio .contact-actions .btn { padding-inline: 14px; gap: 8px; }
+}
+@media (max-width: 767px) {
+  .contact-top { display: block; }
+  .contact-copy { padding: 8px 0 22px; }
+  .portfolio .contact-copy h2 { margin: 12px 0; }
+  .email-row { gap: 2px; }
+  .email-link { font-size: clamp(13px, 4vw, 20px); gap: .3em; border-bottom-width: 1px; }
+  .contact-art { max-width: 440px; margin: auto; }
+  .contact-actions { display: grid; grid-template-columns: 1fr auto; padding: 22px 0; gap: 10px; font-size: 14px; }
+  .portfolio .contact-actions .btn { font-size: 14px; min-height: 46px; padding: 10px; }
+  .profile-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+  .back-top { gap: 4px; }
+}
+@media (max-width: 359px) {
+  .email-link svg:last-child { display: none; }
+  .portfolio .contact-actions .btn { font-size: 13px; padding-inline: 6px; }
+  .contact-actions { font-size: 13px; }
 }

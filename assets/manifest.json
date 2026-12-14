@@ -35,6 +35,15 @@
     {
       "id": "about-docker-engineer",
       "original": "illustrations/about-docker-engineer.png"
+    },
+    {
+      "id": "contact-robot",
+      "original": "illustrations/contact-robot.png",
+      "widths": [
+        480,
+        960
+      ],
+      "preserveCanvas": true
     }
   ]
 }

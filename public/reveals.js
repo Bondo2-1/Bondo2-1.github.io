@@ -10,4 +10,4 @@ const entrances = new IntersectionObserver(entries => {
     }
   }
 });
-document.querySelectorAll(".section-heading, .experience-row, .about-grid, .skills-grid").forEach(el => entrances.observe(el));
+document.querySelectorAll(".section-heading, .experience-row, .about-grid, .skills-grid, #contact-title").forEach(el => entrances.observe(el));
