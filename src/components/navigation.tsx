@@ -1,7 +1,7 @@
 import { ArrowDownIcon, ListIcon } from "@phosphor-icons/react/ssr";
 import { profile } from "@/data/portfolio";
 
-const navigation = ["Projects", "Experience", "About", "Skills", "Contact"];
+const navigation = ["Experience", "About", "Skills", "Contact"];
 
 export function Navigation() {
   return (

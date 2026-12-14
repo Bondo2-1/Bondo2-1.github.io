@@ -23,8 +23,8 @@
       "preserveCanvas": true
     },
     {
-      "id": "hero-n8n-robot",
-      "original": "illustrations/hero-n8n-robot-v2.png",
+      "id": "workflow-robot",
+      "original": "illustrations/workflow-robot.png",
       "preserveCanvas": true
     },
     {
@@ -33,16 +33,8 @@
       "preserveCanvas": true
     },
     {
-      "id": "hirehustle-ranking",
-      "original": "illustrations/hirehustle-ranking.png"
-    },
-    {
       "id": "about-docker-engineer",
       "original": "illustrations/about-docker-engineer.png"
-    },
-    {
-      "id": "commerce-api",
-      "original": "illustrations/commerce-api.png"
     }
   ]
 }

@@ -1,6 +1,9 @@
 // Keep the artwork server-rendered; pointer events only update the two live eyes.
 const mascot = document.querySelector("[data-hero-mascot]");
 if (mascot) {
+  for (const node of mascot.querySelectorAll(".workflow-node")) {
+    node.addEventListener("click", () => node.focus({ preventScroll: true }));
+  }
   const face = mascot.querySelector(".mascot-art");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -18,7 +21,7 @@ if (mascot) {
     if (!pointer) return;
     const bounds = face.getBoundingClientRect();
     const eyeX = bounds.left + bounds.width * 0.5;
-    const eyeY = bounds.top + bounds.height * 0.162;
+    const eyeY = bounds.top + bounds.height * 0.15;
     const dx = pointer.x - eyeX;
     const dy = pointer.y - eyeY;
     const distance = Math.hypot(dx, dy);

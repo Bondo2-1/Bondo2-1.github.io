@@ -29,8 +29,8 @@ Run `preview` after building. Stop the development server first to free port 300
 | Path | Contents |
 | --- | --- |
 | `src/app/` | Page layout, metadata, and styles |
-| `src/components/` | Navigation and illustration components |
-| `src/data/portfolio.ts` | Projects, experience, skills, and contact details |
+| `src/components/` | Navigation, illustrations, and bank comparison demo |
+| `src/data/portfolio.ts` | Experience, skills, and contact details |
 | `assets/` | Source illustrations, animation masks, fonts and licenses, and the résumé |
 | `public/` | Browser scripts, favicon, and social preview image |
 

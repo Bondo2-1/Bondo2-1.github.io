@@ -1,5 +1,14 @@
+import { CheckIcon, DatabaseIcon, WebhooksLogoIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import { heroMascot } from "@/data/portfolio";
+
+const route = "M365 90 H325 Q290 90 290 125 V205 Q290 240 325 240 H402 Q440 240 440 278 V285 H397 Q357 285 357 325 V429 Q357 470 397 470 H440";
+
+const nodes = [
+  { Icon: WebhooksLogoIcon, label: "Receive a webhook" },
+  { Icon: DatabaseIcon, label: "Save the record" },
+  { Icon: CheckIcon, label: "Confirm success" },
+];
 
 export function HeroMascot() {
   return (
@@ -20,7 +29,18 @@ export function HeroMascot() {
         </picture>
         <span className="mascot-eye mascot-eye--left" aria-hidden="true"><span className="mascot-eyelid"><span className="mascot-pupil" /></span></span>
         <span className="mascot-eye mascot-eye--right" aria-hidden="true"><span className="mascot-eyelid"><span className="mascot-pupil" /></span></span>
-        <Image src={heroMascot.logo} width={480} height={96} alt="" className="mascot-logo" />
+      </div>
+      <div className="workflow">
+        <svg viewBox="0 0 500 600" aria-hidden="true">
+          <path d={route} fill="none" stroke="#423d3b" strokeWidth="4" />
+          <path d={route} fill="none" className="signal" />
+        </svg>
+        {nodes.map(({ Icon, label }) => (
+          <button key={label} type="button" aria-label={label} className="workflow-node">
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
+          </button>
+        ))}
       </div>
     </div>
   );

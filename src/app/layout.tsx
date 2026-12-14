@@ -6,20 +6,20 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bondo2-1.github.io"),
   alternates: { canonical: "/" },
   title: "Mohamed Khaled — Automation Developer & Software Engineer",
-  description: "Workflow automation, backend APIs, and container infrastructure. Projects and experience from Mohamed Khaled, a software engineer based in Giza, Egypt.",
+  description: "Workflow automation, backend APIs, and container infrastructure. Experience and skills of Mohamed Khaled, a software engineer based in Giza, Egypt.",
   openGraph: {
     url: "/",
     title: "Mohamed Khaled — Automation Developer",
-    description: "Automation workflows, backend systems, and the work behind them.",
+    description: "Explore Mohamed Khaled’s n8n workflows, bank comparison demo, and backend engineering experience.",
     type: "website",
-    images: [{ url: "/share.jpg", width: 1440, height: 900, alt: "Mohamed Khaled, Automation Developer & Software Engineer" }],
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Mohamed Khaled, Automation Developer & Software Engineer" }],
   },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/favicon.svg" },
   other: { "page-type": "service", "site-kind": "other" },
 };
 
-export const viewport: Viewport = { themeColor: "#e5e5e5", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#e8e1de", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script src="/assets/taste/moments/moments.js" type="module" strategy="afterInteractive" />
         <Script src="/navigation.js" strategy="afterInteractive" />
         <Script src="/hero-mascot.js" strategy="afterInteractive" />
-        <Script src="/hero-code.js" strategy="afterInteractive" />
+        <Script src="/reveals.js" strategy="afterInteractive" />
         <Script src="/experience-art.js" strategy="afterInteractive" />
       </body>
     </html>
